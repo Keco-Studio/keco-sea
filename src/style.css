@@ -244,7 +244,7 @@ html, body {
 
 #targetInfo {
   position: absolute;
-  top: 152px; left: 50%; transform: translateX(-50%);
+  top: 158px; left: 50%; transform: translateX(-50%);
   text-align: center;
   font-family: var(--font-display);
   letter-spacing: 0.08em;
@@ -376,10 +376,45 @@ button:active { transform: translateY(3px); box-shadow: 0 1px 0 #2a1a0c, 0 6px 1
 .shop-item button { font-size: 13px; padding: 7px 14px; letter-spacing: 0.08em; white-space: nowrap; }
 .shop-item button:disabled { opacity: 0.4; cursor: not-allowed; filter: none; transform: none; }
 
-/* small screens */
-@media (max-width: 820px) {
-  .panel-status, .panel-helm { width: 176px; font-size: 12px; }
+/* ---------------------------------------------------------- small screens
+
+   The gun panel is centred at the bottom and the helm panel is bottom-left,
+   so they collide before the viewport is truly narrow. Below 1080px the helm
+   moves up above the guns rather than overlapping them. */
+
+@media (max-width: 1180px) {
+  .panel-map { padding: 4px; }
+  #minimap { width: 180px; height: 180px; }
+}
+
+@media (max-width: 1080px) {
+  .panel-helm { bottom: 92px; }
+  .panel-status, .panel-helm { width: 200px; }
+  .panel-guns { gap: 10px; padding: 6px 10px; }
+  .broadside { width: 118px; }
+}
+
+@media (max-width: 900px) {
   .panel-map { display: none; }
-  .panel-guns { gap: 8px; padding: 6px 8px; }
-  .broadside { width: 92px; }
+  .panel-status, .panel-helm { width: 176px; font-size: 12px; }
+  .panel-guns { gap: 7px; padding: 5px 8px; }
+  .broadside { width: 84px; }
+  .bs-label { font-size: 9px; letter-spacing: 0.08em; }
+  #toasts { width: 92vw; }
+  .toast { font-size: 16px; }
+  .toast.big { font-size: 22px; }
+}
+
+@media (max-width: 640px) {
+  .panel-helm { bottom: 88px; }
+  .panel-guns { left: 0; right: 0; transform: none; justify-content: center; border-radius: 0; }
+  .broadside { width: 64px; }
+  .panel-compass { transform: translateX(-50%) scale(0.8); transform-origin: top center; }
+}
+
+/* short windows: the compass and the top panels crowd the target readout */
+@media (max-height: 680px) {
+  #targetInfo { top: 128px; }
+  #toasts { top: 190px; }
+  .panel-compass { transform: translateX(-50%) scale(0.82); transform-origin: top center; }
 }
