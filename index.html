@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Tides of Fortune — Caribbean Naval Warfare</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9A%93%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <!-- ===================== HUD ===================== -->
+    <div id="hud" class="hidden">
+      <div id="vignette"></div>
+
+      <!-- Top left: ship status -->
+      <section class="panel panel-status" id="status">
+        <div class="ship-name" id="shipName">The Wayward Gull</div>
+        <div class="stat">
+          <label>Hull</label>
+          <div class="bar"><i id="barHull" class="fill hull"></i><span id="txtHull">100</span></div>
+        </div>
+        <div class="stat">
+          <label>Sails</label>
+          <div class="bar"><i id="barSail" class="fill sail"></i><span id="txtSail">100</span></div>
+        </div>
+        <div class="stat">
+          <label>Crew</label>
+          <div class="bar"><i id="barCrew" class="fill crew"></i><span id="txtCrew">40</span></div>
+        </div>
+      </section>
+
+      <!-- Top center: compass + wind -->
+      <section class="panel panel-compass">
+        <canvas id="compass" width="220" height="120"></canvas>
+      </section>
+
+      <!-- Top right: purse -->
+      <section class="panel panel-purse">
+        <div class="purse-row"><span class="coin">◉</span><b id="gold">0</b><small>doubloons</small></div>
+        <div class="purse-row sub"><span id="wave">Wave 1</span> · <span id="fleet">0 sail</span></div>
+        <div class="purse-row sub"><span id="renown">Renown 0</span></div>
+      </section>
+
+      <!-- Bottom left: sail trim + speed -->
+      <section class="panel panel-helm">
+        <div class="helm-row"><label>Canvas</label>
+          <div class="pips" id="sailPips"></div>
+        </div>
+        <div class="helm-row"><label>Speed</label><b id="speed">0.0</b><small>kn</small></div>
+        <div class="helm-row"><label>Point</label><b id="point">—</b></div>
+      </section>
+
+      <!-- Bottom center: guns -->
+      <section class="panel panel-guns">
+        <div class="broadside" id="bsPort"><div class="bs-label">PORT · Q</div><div class="bs-bar"><i></i></div></div>
+        <div class="ammo" id="ammo">
+          <button class="ammo-btn selected" data-ammo="round"><b>1</b>Round</button>
+          <button class="ammo-btn" data-ammo="chain"><b>2</b>Chain</button>
+          <button class="ammo-btn" data-ammo="grape"><b>3</b>Grape</button>
+        </div>
+        <div class="broadside" id="bsStar"><div class="bs-label">STARBOARD · E</div><div class="bs-bar"><i></i></div></div>
+      </section>
+
+      <!-- Bottom right: minimap -->
+      <section class="panel panel-map">
+        <canvas id="minimap" width="240" height="240"></canvas>
+      </section>
+
+      <div id="toasts"></div>
+      <div id="prompt" class="hidden"></div>
+      <div id="targetInfo" class="hidden"></div>
+    </div>
+
+    <!-- ===================== TITLE ===================== -->
+    <div id="title" class="overlay">
+      <div class="parchment">
+        <h1>Tides of Fortune</h1>
+        <p class="sub">— a tale of powder, wind and plunder in the Caribbean —</p>
+        <div class="skull">☠</div>
+        <div class="keys">
+          <div><kbd>W</kbd><kbd>S</kbd> let out / take in canvas</div>
+          <div><kbd>A</kbd><kbd>D</kbd> put the helm over</div>
+          <div><kbd>Q</kbd><kbd>E</kbd> fire port / starboard broadside</div>
+          <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> round · chain · grape shot</div>
+          <div><kbd>F</kbd> board a crippled prize · trade in port</div>
+          <div><kbd>Space</kbd> drop anchor (crash stop)</div>
+          <div><kbd>C</kbd> change view · <kbd>M</kbd> mute · <kbd>P</kbd> pause</div>
+        </div>
+        <button id="btnStart">Weigh Anchor</button>
+        <p class="hint">Mouse steers the spyglass. Sink the King's navy, take their gold, and pray the Dutchman stays below.</p>
+      </div>
+    </div>
+
+    <!-- ===================== PORT ===================== -->
+    <div id="port" class="overlay hidden">
+      <div class="parchment wide">
+        <h2>Port Royal — Chandlery &amp; Drydock</h2>
+        <p class="sub">Purse: <b id="portGold">0</b> doubloons</p>
+        <div id="shopList" class="shop"></div>
+        <button id="btnLeavePort">Back to the Helm</button>
+      </div>
+    </div>
+
+    <!-- ===================== GAME OVER ===================== -->
+    <div id="gameover" class="overlay hidden">
+      <div class="parchment">
+        <h1 id="goTitle">Davy Jones' Locker</h1>
+        <p class="sub" id="goSub">Your colours went down with the ship.</p>
+        <div class="skull">☠</div>
+        <div id="goStats" class="stats"></div>
+        <button id="btnRestart">Sail Again</button>
+      </div>
+    </div>
+
+    <div id="paused" class="overlay hidden"><div class="parchment"><h2>Becalmed</h2><p class="sub">Press <kbd>P</kbd> to resume</p></div></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

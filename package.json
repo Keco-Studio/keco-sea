@@ -1,0 +1,21 @@
+{
+  "name": "tides-of-fortune",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Naval warfare on the Caribbean - a Three.js pirate game",
+  "scripts": {
+    "dev": "vite --port 5300 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5301 --strictPort",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5"
+  }
+}
